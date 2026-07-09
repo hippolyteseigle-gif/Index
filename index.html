@@ -34,26 +34,136 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 50%, #1a1a2e 100%);
+            padding: 0;
+            margin: 0;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 1.5rem;
+            left: 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            color: white;
+            font-size: 14px;
+            transition: all 0.3s;
+            z-index: 100;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.5);
         }
 
         .login-box {
-            background: white;
+            background: rgba(30, 30, 50, 0.95);
             padding: 3rem;
             border-radius: 12px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
             width: 100%;
             max-width: 400px;
             text-align: center;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .choice-panel {
+            width: 50%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .choice-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-size: cover;
+            background-position: center;
+            opacity: 0.15;
+            z-index: 1;
+        }
+
+        .choice-panel:hover {
+            transform: scale(1.05);
+        }
+
+        .choice-panel > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        .choice-panel.agent-panel {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+        }
+
+        .choice-panel.agent-panel:hover {
+            background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+        }
+
+        .choice-panel.gerant-panel {
+            background: linear-gradient(135deg, #8b0000 0%, #dc143c 100%);
+        }
+
+        .choice-panel.gerant-panel:hover {
+            background: linear-gradient(135deg, #dc143c 0%, #8b0000 100%);
+        }
+
+        .panel-image {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 2rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .agent-image {
+            background: linear-gradient(135deg, rgba(52, 73, 94, 0.8), rgba(44, 62, 80, 0.8));
+        }
+
+        .gerant-image {
+            background: linear-gradient(135deg, rgba(220, 20, 60, 0.8), rgba(139, 0, 0, 0.8));
+        }
+
+        .choice-panel h2 {
+            font-size: 28px;
+            margin-bottom: 0.5rem;
+            color: white;
+            font-weight: 600;
+        }
+
+        .choice-panel p {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.8);
         }
 
         .login-box h1 {
             font-size: 28px;
             margin-bottom: 1rem;
+            color: white;
         }
 
         .login-box p {
-            color: #666;
+            color: rgba(255, 255, 255, 0.7);
             margin-bottom: 1.5rem;
             font-size: 14px;
         }
@@ -62,15 +172,22 @@
             width: 100%;
             padding: 0.75rem;
             margin-bottom: 1rem;
-            border: 1px solid #ddd;
+            border: 1px solid rgba(255, 255, 255, 0.2);
             border-radius: 6px;
             font-size: 14px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .login-box input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
         }
 
         .login-box input:focus {
             outline: none;
             border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.3);
+            background: rgba(255, 255, 255, 0.15);
         }
 
         .login-box button {
@@ -93,9 +210,9 @@
         .hint {
             margin-top: 2rem;
             padding-top: 1.5rem;
-            border-top: 1px solid #eee;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
             font-size: 12px;
-            color: #999;
+            color: rgba(255, 255, 255, 0.5);
         }
 
         /* MAIN PAGE */
@@ -345,6 +462,11 @@
 
         /* RESPONSIVE */
         @media (max-width: 768px) {
+            .choice-panel {
+                width: 100%;
+                height: 50vh;
+            }
+
             .header {
                 flex-direction: column;
                 align-items: flex-start;
@@ -376,11 +498,29 @@
 </head>
 <body>
 
-<div id="loginPage" class="login-page" style="display: flex;">
+<div id="choicePage" class="login-page" style="display: flex;">
+    <!-- Panel Agent Normal (Gauche) -->
+    <div class="choice-panel agent-panel" onclick="chooseAgent()">
+        <div class="panel-image agent-image">⚔️</div>
+        <h2>Agent Kensatsu</h2>
+        <p>Accès consultation</p>
+    </div>
+    
+    <!-- Panel Gérant/Co-Gérant (Droite) -->
+    <div class="choice-panel gerant-panel" onclick="chooseGerant()">
+        <div class="panel-image gerant-image">🗡️</div>
+        <h2>Gérant/Co-Gérant</h2>
+        <p>Accès gestion</p>
+    </div>
+</div>
+
+<div id="loginPage" style="display: none;">
+    <button onclick="backToChoice()" class="back-btn">← Retour</button>
     <div class="login-box">
-        <h1>🔐 Kensatsu</h1>
-        <p>Entrez votre nom/prénom exact pour accéder à la hiérarchie</p>
+        <h1 id="loginTitle">🔐 Kensatsu</h1>
+        <p id="loginDesc">Entrez votre nom/prénom exact</p>
         <input type="text" id="loginInput" placeholder="Ex: Rakan Kazahane">
+        <input type="password" id="passwordInput" placeholder="Mot de passe" style="display: none; margin-bottom: 1rem;">
         <button onclick="handleLogin()">Se connecter</button>
         <div class="hint">
             💡 Penser au Majuscule
@@ -462,8 +602,14 @@ const INITIAL_AGENTS = [
     { id: 32, name: 'Yoru Amakari', rank: 'Gardien provisoire' },
 ];
 
-let agents = [];
-let currentUser = null;
+function cleanAgentName(name) {
+    // Supprime tout ce qui est entre << >> ou « »
+    return name
+        .replace(/<<.*?>>/g, '')
+        .replace(/«.*?»/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+}
 
 function initAgents() {
     const saved = localStorage.getItem('kensatsuAgents');
@@ -474,9 +620,51 @@ function saveAgents() {
     localStorage.setItem('kensatsuAgents', JSON.stringify(agents));
 }
 
+function chooseAgent() {
+    isGerantLogin = false;
+    document.getElementById('choicePage').style.display = 'none';
+    document.getElementById('loginPage').style.display = 'flex';
+    document.getElementById('loginTitle').textContent = '👤 Agent Kensatsu';
+    document.getElementById('loginDesc').textContent = 'Entrez votre nom/prénom exact';
+    document.getElementById('passwordInput').style.display = 'none';
+    document.getElementById('loginInput').placeholder = 'Ex: Rakan Kazahane';
+    document.getElementById('loginInput').value = '';
+    document.getElementById('loginInput').focus();
+}
+
+function chooseGerant() {
+    isGerantLogin = true;
+    document.getElementById('choicePage').style.display = 'none';
+    document.getElementById('loginPage').style.display = 'flex';
+    document.getElementById('loginTitle').textContent = '👮 Gérant/Co-Gérant';
+    document.getElementById('loginDesc').textContent = 'Authentification sécurisée';
+    document.getElementById('passwordInput').style.display = 'block';
+    document.getElementById('loginInput').placeholder = 'Nom/Prénom';
+    document.getElementById('passwordInput').placeholder = 'Mot de passe';
+    document.getElementById('loginInput').value = '';
+    document.getElementById('passwordInput').value = '';
+    document.getElementById('loginInput').focus();
+}
+
+function backToChoice() {
+    document.getElementById('loginPage').style.display = 'none';
+    document.getElementById('choicePage').style.display = 'flex';
+    document.getElementById('loginInput').value = '';
+    document.getElementById('passwordInput').value = '';
+}
+
 function handleLogin() {
     const searchName = document.getElementById('loginInput').value.trim();
     if (!searchName) return;
+
+    // Si c'est une connexion Gérant, vérifier le mot de passe
+    if (isGerantLogin) {
+        const password = document.getElementById('passwordInput').value;
+        if (password !== 'Musashi') {
+            alert('Mot de passe incorrect.');
+            return;
+        }
+    }
 
     const agent = agents.find(a => a.name.toLowerCase() === searchName.toLowerCase());
     if (!agent) {
@@ -492,13 +680,15 @@ function handleLogin() {
 function handleLogout() {
     currentUser = null;
     localStorage.removeItem('currentUser');
-    document.getElementById('loginPage').style.display = 'flex';
+    document.getElementById('choicePage').style.display = 'flex';
+    document.getElementById('loginPage').style.display = 'none';
     document.getElementById('mainPage').style.display = 'none';
     document.getElementById('loginInput').value = '';
+    document.getElementById('passwordInput').value = '';
 }
 
 function isGerant() {
-    return currentUser && (['Gérant', 'Co-Gérant', 'Superviseur'].includes(currentUser.rank) || currentUser.name === 'Rakan Kazahane');
+    return currentUser && ['Gérant', 'Co-Gérant', 'Superviseur'].includes(currentUser.rank);
 }
 
 function handleAddAgent() {
@@ -584,7 +774,7 @@ function renderHierarchy() {
             }
 
             html += `
-                            <span>${agent.name}</span>
+                            <span>${cleanAgentName(agent.name)}</span>
                         </button>
                     </div>
             `;
@@ -616,7 +806,7 @@ function showMainPage() {
     document.getElementById('loginPage').style.display = 'none';
     document.getElementById('mainPage').style.display = 'block';
 
-    document.getElementById('userInfo').innerHTML = `Connecté: <strong>${currentUser.name}</strong>`;
+    document.getElementById('userInfo').innerHTML = `Connecté: <strong>${cleanAgentName(currentUser.name)}</strong>`;
     document.getElementById('rankBadge').textContent = currentUser.rank;
 
     const addAgentSection = document.getElementById('addAgentSection');
@@ -646,6 +836,10 @@ checkAutoLogin();
 
 // Raccourcis clavier
 document.getElementById('loginInput').addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') handleLogin();
+});
+
+document.getElementById('passwordInput').addEventListener('keypress', (e) => {
     if (e.key === 'Enter') handleLogin();
 });
 
